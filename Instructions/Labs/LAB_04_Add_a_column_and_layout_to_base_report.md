@@ -1,7 +1,7 @@
 ---
 lab:
   title: 'Lab 04: Add a column and layout to a base report'
-  module: 'Module 4: AL Objects'
+  module: 'Learning Path 3, Module 2: Build and extend reports in Business Central'
   description: In this assignment, you will enhance the Vendor Purchase Report by incorporating the "Payment Terms Code" into the dataset and adjusting the report layout accordingly.
   duration: 30 minutes
   level: 300
@@ -40,7 +40,7 @@ To create a new app: Lab 04 Reporting, follow these steps:
 
 2.  Use **Lab 04 Reporting** as the name of the project.
 
-3.  In the the **launch.json** file, make sure the **EnvironmentName** parameter exactly matches the name of your sandbox.
+3.  In the **launch.json** file, make sure the **EnvironmentName** parameter exactly matches the name of your sandbox.
 
 4.  In the Command Palette, select **AL: Download Symbols**.
 
@@ -50,7 +50,7 @@ To create a new app: Lab 04 Reporting, follow these steps:
 
 7.  Create a new folder named: **src**.
 
-8.  Update the ID range in the app manifest **app.json**, with id range 50400 to 50449
+8.  Update the ID range in the app manifest **app.json**, with id range 50400 to 50449.
 
 ### Create a Report Extension
 
@@ -60,28 +60,27 @@ To create a report extension, follow these steps:
 
 2.  Name the file **VendorPurchaseList.ReportExt.al**.
 
-3.  Add the following code in the file VendorPurchaseList.ReportExt.al
+3.  Add the following code in the file VendorPurchaseList.ReportExt.al:
 
+    ```al
+    reportextension 50400 "Vendor Purchase List" extends "Vendor - Purchase List"
+    {
+        dataset
+        {
+            add(Vendor)
+            {
+                column(PaymentTermsCode; "Payment Terms Code")
+                {
+                    IncludeCaption = true;
+                }
+            }
+        }
+    }
     ```
-        al-languageCopy
-        reportextension 50400 "Vendor Purchase List" extends "Vendor - Purchase List"
-           {
-               dataset
-               {
-                   add(Vendor)
-                   {
-                       column(PaymentTermsCode; "Payment Terms Code")
-                       {
-                           IncludeCaption = true;
-                       }
-                   }
-               }
-           }
-    ```
-    
+
 ### Update the report layout
 
-To create a report extension, follow these steps:
+To update the report layout, follow these steps:
 
 1.  In Business Central, navigate to the **Report Layouts** page.
 
@@ -95,38 +94,52 @@ To create a report extension, follow these steps:
 
 6.  Rename the layout to: Vendor Purchase List.rdlc.
 
-7.  Add a rendering section to the VendorPurchaseList.ReportExt.al, like for example:
+7.  Add a rendering section to VendorPurchaseList.ReportExt.al, after the dataset section and inside the report extension's closing brace. The report extension now looks like this:
 
+    ```al
+    reportextension 50400 "Vendor Purchase List" extends "Vendor - Purchase List"
+    {
+        dataset
+        {
+            add(Vendor)
+            {
+                column(PaymentTermsCode; "Payment Terms Code")
+                {
+                    IncludeCaption = true;
+                }
+            }
+        }
+
+        rendering
+        {
+            layout("Lab04VendorPurchaseList")
+            {
+                Type = RDLC;
+                LayoutFile = './src/Vendor Purchase List.rdlc';
+                Caption = 'Vendor Purchase List';
+                Summary = 'Vendor Purchase List';
+            }
+        }
+    }
     ```
-        al-languageCopy
-               rendering{
-                   layout("StandardSalesInvoice.rdlc")
-                   {
-                       Type = RDLC;
-                       LayoutFile = './src/Vendor Purchase List.rdlc';
-                       Caption = 'Vendor Purchase List';
-                       Summary = 'Vendor Purchase List';
-                   }
-               }
-    ```
 
-1.  In the Command Palette, select: **AL:Package**, to update the layout(s) with the added field(s).
+8.  In the Command Palette, select **AL: Package** to update the layout(s) with the added field(s).
 
-2.  Open the Vendor Purchase List.rdlc in Report Builder or Visual Studio.
+9.  Open the Vendor Purchase List.rdlc in Report Builder or Visual Studio.
 
-3.  In the layout, add a column after the **VendorName** column.
+10. In the layout, add a column after the **VendorName** column.
 
-4.  In the column header use: **[\@PaymentTermsCodeCaption]**.
+11. In the column header use: **[\@PaymentTermsCodeCaption]**.
 
-5.  In the column row use: **[PaymentTermsCode]**.
+12. In the column row use: **[PaymentTermsCode]**.
 
-6.  Save and close the layout file.
+13. Save and close the layout file.
 
-### Deploy your Lab 04 Reporting app.
+### Deploy your Lab 04 Reporting app
 
 To deploy your Lab 04 Reporting app, follow these steps:
 
-1.  In VScode, use the CTRL+F5 shortcut, or the command Palette to publish your app.
+1.  In Visual Studio Code, use the Ctrl+F5 shortcut, or the Command Palette, to publish your app.
 
 2.  Business Central now opens.
 
