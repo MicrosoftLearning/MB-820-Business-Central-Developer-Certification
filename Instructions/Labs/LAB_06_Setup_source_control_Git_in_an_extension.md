@@ -1,11 +1,12 @@
 ---
 lab:
-    title: 'Lab 05: Develop custom API pages and queries'
-    module: 'Module 6: Dev Tools'
+  title: 'Lab 06: Set up source control with Git'
+  module: 'Learning Path 2, Module 1: Configure and manage a Business Central development environment'
+  # duration: add after you time this lab
 ---
 
-Lab 06 – Setup source control, Git, in an extension.
-====================================================
+Lab 06 – Set up source control with Git
+=======================================
 
 Overview
 --------
@@ -28,16 +29,16 @@ Complete the following tasks:
 Detailed Steps
 --------------
 
-### Install and configure Git 
+### Install and configure Git
 
 To install Git, follow these steps:
 
 1.  Open a web browser and download the Git Windows Installer. Use the following
     link to download the installer: <https://git-scm.com/download/win>
 
-2.  If the download is finished, run the installer.
+2.  When the download finishes, run the installer.
 
-3.  Use the the default settings.
+3.  Use the default settings.
 
 4.  In the wizard step where you need to select the default editor, change the
     value to **Use Visual Studio Code as Git's default editor**.
@@ -47,19 +48,22 @@ To install Git, follow these steps:
     needs to be installed.
 
 6.  Open a Command Prompt and type **git --version**. This displays the
-    installed Git Version.
+    installed Git version.
 
 7.  Open **Visual Studio Code**, select **Terminal** in the menu bar and select
     **New Terminal**. This will open a PowerShell or a regular command prompt at
     the bottom of the Visual Studio Code window.
 
-8.  Set your name and email. Use the command **git config** and enter the email
+8.  Set your name and email. Use the **git config** command and enter the email
     address you use for your Business Central sandbox:
 
-    1.  git config --global user.name "your name"
+    ```
+    git config --global user.name "your name"
+    git config --global user.email "youremailaddress"
+    ```
 
-    2.  git config --global user.email "youremailaddress"
+9.  Use the **git config --list** command to show all settings:
 
-9.  Use the command **git config --list** to show all settings.
-
-    1.  git config --list
+    ```
+    git config --list
+    ```
