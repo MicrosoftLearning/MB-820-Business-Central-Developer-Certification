@@ -1,15 +1,16 @@
 ---
 lab:
-    title: 'Lab 0: Setup your environment and software'
-    module: 'Learning Path 00: Set up your environment'
+  title: 'Lab 00: Set up your environment and software'
+  module: 'Learning Path 2, Module 1: Configure and manage a Business Central development environment'
+  # duration: add after you time this lab
 ---
 
 
-# Lab: Setup your environment and software
+# Lab: Set up your environment and software
 # Student lab manual
 
-Setup your environment and software
-===================================
+Set up your environment and software
+====================================
 
 To start writing extensions for Dynamics 365 Business Central, you'll need a
 Business Central tenant, Visual Studio Code, and the AL Language extension for
@@ -17,9 +18,9 @@ Microsoft Dynamics 365 Business Central.
 
 **Lab prerequisites**
 
--   A Business Central Saas Sandbox
+-   A Business Central SaaS sandbox
 
--   Visual Studio Code with AL Language extension
+-   Visual Studio Code with the AL Language extension
 
 More information about getting started with AL is available here:
 <https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-get-started>
@@ -36,12 +37,12 @@ Business Central service, or you can run a container-based image either hosted
 as an Azure VM or locally. You can also choose to run a sandbox environment with
 production data using the Business Central Admin Center.
 
-**To create a Business Central Sandbox, follow these steps:**
+**To create a Business Central sandbox, follow these steps:**
 
 1.  Sign up for a Dynamics 365 Business Central sandbox, using this link:
     <https://signup.microsoft.com/signup?sku=6a4a1628-9b9a-424d-bed5-4118f0ede3fd&ru=https%3A%2F%2Fbusinesscentral.dynamics.com%2FSandbox%2F%3FredirectedFromSignup%3D1>
 
-2.  Create a Sandbox environment:
+2.  Create a sandbox environment:
 
     1.  In the navigation pane on the left side of the **Business Central
         administration center**, select **Environments**, then select the
