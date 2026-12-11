@@ -1,7 +1,7 @@
 ---
 lab:
   title: 'Lab 01: Create an extension containing a: table, table extension, pages, page extension.'
-  module: 'Module 4: Install, develop, and deploy for the Business Central application'
+  module: 'Learning Path 3, Module 1: Build and extend Business Central tables and pages'
   description: The objective is to create a custom application for vendor rating in Microsoft Dynamics 365 Business Central. This application should allow vendors to receive ratings classified into categories such as "Excellent," "Very Good," and "Good Average." Users should have the ability to edit and configure these rating values.
   duration: 30 minutes
   level: 300
@@ -50,7 +50,7 @@ To create a new app: Lab 01 Vendor Rating, follow these steps:
 
 2.  Use **Lab 01 Vendor Rating** as the name of the project.
 
-3.  In the the **launch.json** file, make sure the **EnvironmentName** parameter exactly matches the name of your sandbox.
+3.  In the **launch.json** file, make sure the **EnvironmentName** parameter exactly matches the name of your sandbox.
 
 4.  In the Command Palette, select **AL: Download Symbols**.
 
@@ -72,34 +72,33 @@ To create a table for Vendor Ratings, follow these steps:
 
 2.  Add the code to the table. Copy the following code and paste it in the VendorRating.Table.al file:
 
-       ```
-        al-languageCopy  
-        table 50100 VendorRating
-           {
-               Caption = 'Vendor Rating';
-               DataClassification = CustomerContent;
-               LookupPageId = "VendorRating List";
-               fields
-               {
-                   field(1; Code; Code[10])
-                   {
-                       DataClassification = CustomerContent;
-                       Caption = 'Rating Code';
-                   }
-                   field(2; Description; Text[50])
-                   {
-                       DataClassification = CustomerContent;
-                       Caption = 'Rating Description';
-                   }
-               }
-               keys
-               {
-                   key(PK; Code)
-                   {
-                       Clustered = true;
-                   }
-               }
-           }
+    ```al
+    table 50100 VendorRating
+    {
+        Caption = 'Vendor Rating';
+        DataClassification = CustomerContent;
+        LookupPageId = "VendorRating List";
+        fields
+        {
+            field(1; Code; Code[10])
+            {
+                DataClassification = CustomerContent;
+                Caption = 'Rating Code';
+            }
+            field(2; Description; Text[50])
+            {
+                DataClassification = CustomerContent;
+                Caption = 'Rating Description';
+            }
+        }
+        keys
+        {
+            key(PK; Code)
+            {
+                Clustered = true;
+            }
+        }
+    }
     ```
 
 ### Create pages for Vendor Ratings
@@ -112,35 +111,34 @@ To create a Card page for Vendor Ratings, follow these steps:
 
     2.  Make sure that the filename ends with .al. In this example, you might want to use the name **VendorRatingCard.Page.al**.
 
-2.  Add the code to the table. Copy the following code and paste it in the VendorRatingCard.Page.al file:
-    
-    ```
-        al-languageCopy  
-        page 50100 "VendorRating Card"
-           {
-               ApplicationArea = All;
-               Caption = 'VendorRating Card';
-               PageType = Card;
-               SourceTable = VendorRating;
-               layout
-               {
-                   area(content)
-                   {
-                       group(General)
-                       {
-                           Caption = 'General';
-                           field("Code"; Rec."Code")
-                           {
-                               ToolTip = 'Specifies the value of the Rating Code field.';
-                           }
-                           field(Description; Rec.Description)
-                           {
-                               ToolTip = 'Specifies the value of the Rating Description field.';
-                           }
-                       }
-                   }
-               }
-           }
+2.  Add the code to the page. Copy the following code and paste it in the VendorRatingCard.Page.al file:
+
+    ```al
+    page 50100 "VendorRating Card"
+    {
+        ApplicationArea = All;
+        Caption = 'VendorRating Card';
+        PageType = Card;
+        SourceTable = VendorRating;
+        layout
+        {
+            area(content)
+            {
+                group(General)
+                {
+                    Caption = 'General';
+                    field("Code"; Rec."Code")
+                    {
+                        ToolTip = 'Specifies the value of the Rating Code field.';
+                    }
+                    field(Description; Rec.Description)
+                    {
+                        ToolTip = 'Specifies the value of the Rating Description field.';
+                    }
+                }
+            }
+        }
+    }
     ```
 
 To create a List page for Vendor Ratings, follow these steps:
@@ -149,71 +147,69 @@ To create a List page for Vendor Ratings, follow these steps:
 
     1.  To create a new page in your extension, first create a new file. You can create a new file by selecting the New File button in the side bar of Visual Studio Code.
 
-    2.  Make sure that the filename ends with .al. In this example, you might want to use the name **VendorRatingCard.Page.al**.
+    2.  Make sure that the filename ends with .al. In this example, you might want to use the name **VendorRatingList.Page.al**.
 
-2.  Add the code to the table. Copy the following code and paste it in the VendorRatingCard.Page.al file:
+2.  Add the code to the page. Copy the following code and paste it in the VendorRatingList.Page.al file:
 
+    ```al
+    page 50101 "VendorRating List"
+    {
+        ApplicationArea = All;
+        Caption = 'VendorRating List';
+        PageType = List;
+        SourceTable = VendorRating;
+        UsageCategory = Lists;
+        CardPageId = "VendorRating Card";
+        layout
+        {
+            area(content)
+            {
+                repeater(General)
+                {
+                    field("Code"; Rec."Code")
+                    {
+                        ToolTip = 'Specifies the value of the Rating Code field.';
+                    }
+                    field(Description; Rec.Description)
+                    {
+                        ToolTip = 'Specifies the value of the Rating Description field.';
+                    }
+                }
+            }
+        }
+    }
     ```
-        al-languageCopy  
-        page 50101 "VendorRating List"
-           {
-               ApplicationArea = All;
-               Caption = 'VendorRating List';
-               PageType = List;
-               SourceTable = VendorRating;
-               UsageCategory = Lists;
-               CardPageId = "VendorRating Card";
-               layout
-               {
-                   area(content)
-                   {
-                       repeater(General)
-                       {
-                           field("Code"; Rec."Code")
-                           {
-                               ToolTip = 'Specifies the value of the Rating Code field.';
-                           }
-                           field(Description; Rec.Description)
-                           {
-                               ToolTip = 'Specifies the value of the Rating Description field.';
-                           }
-                       }
-                   }
-               }
-           }
-    ```
 
-### Add a Rating field to the Vendor table.
+### Add a Rating field to the Vendor table
 
-To add a Vandor Rating field to the Vendor table, follow these steps:
+To add a Vendor Rating field to the Vendor table, follow these steps:
 
 1.  Create a new .al file in the src folder.
 
     1.  To create a new table extension in your extension, first create a new file. You can create a new file by selecting the New File button in the side bar of Visual Studio Code.
 
-    2.  Make sure that the filename ends with .al. In this example, you might want to use the name **Vendor.TableExt.al.al**.
+    2.  Make sure that the filename ends with .al. In this example, you might want to use the name **Vendor.TableExt.al**.
 
-2.  Add the code to the table. Copy the following code and paste it in the Vendor.TableExt.al.alfile:
+2.  Add the code to the table extension. Copy the following code and paste it in the Vendor.TableExt.al file:
 
-    ```
-        al-languageCopy
-        tableextension 50100 Vendor extends Vendor
-           {
-               fields
-               {
-                   field(50100; "Vendor Rating"; Code[10])
-                   {
-                       Caption = 'Vendor Rating';
-                       DataClassification = CustomerContent;
-                       TableRelation = VendorRating;
-                   }
-               }
-           }
+    ```al
+    tableextension 50100 Vendor extends Vendor
+    {
+        fields
+        {
+            field(50100; "Vendor Rating"; Code[10])
+            {
+                Caption = 'Vendor Rating';
+                DataClassification = CustomerContent;
+                TableRelation = VendorRating;
+            }
+        }
+    }
     ```
 
 ### Add a Rating field to the Vendor Card and Vendor List
 
-To add a Vendor Rating field to the Vendor Card and List, follow these steps:
+To add a Vendor Rating field to the Vendor Card, follow these steps:
 
 1.  Create a new .al file in the src folder.
 
@@ -221,24 +217,26 @@ To add a Vendor Rating field to the Vendor Card and List, follow these steps:
 
     2.  Make sure that the filename ends with .al. In this example, you might want to use the name **VendorCard.PageExt.al**.
 
-2.  Add the code to the table. Copy the following code and paste it in the VendorCard.PageExt.al file:
-    
+2.  Add the code to the page extension. Copy the following code and paste it in the VendorCard.PageExt.al file:
+
+    ```al
+    pageextension 50100 VendorCard extends "Vendor Card"
+    {
+        layout
+        {
+            addlast(General)
+            {
+                field("Vendor Rating"; Rec."Vendor Rating")
+                {
+                    ToolTip = 'The rating of the vendor.';
+                    ApplicationArea = All;
+                }
+            }
+        }
+    }
     ```
-        al-languageCopy  
-        pageextension 50100 VendorCard extends "Vendor Card"
-           {
-               layout{
-                   addlast(General)
-                   {
-                       field("Vendor Rating"; Rec."Vendor Rating")
-                       {
-                        ToolTip = 'The rating of the vendor.';  
-                        ApplicationArea = All;
-                       }
-                   }
-               }    
-           }
-    ```
+
+To add a Vendor Rating field to the Vendor List, follow these steps:
 
 1.  Create a new .al file in the src folder.
 
@@ -246,61 +244,59 @@ To add a Vendor Rating field to the Vendor Card and List, follow these steps:
 
     2.  Make sure that the filename ends with .al. In this example, you might want to use the name **VendorList.PageExt.al**.
 
-2.  Add the code to the table. Copy the following code and paste it in the VendorList.PageExt.alfile:
+2.  Add the code to the page extension. Copy the following code and paste it in the VendorList.PageExt.al file:
 
-    ``` 
-        al-languageCopy  
-        pageextension 50101 VendorList extends "Vendor List"
-           {
-               layout
-               {
-                   addlast(Control1)
-                   {
-                       field("Vendor Rating"; Rec."Vendor Rating")
-                       {
-                           ToolTip = 'The rating of the vendor.';
-                           ApplicationArea = All; 
-                       }
-                   }
-               } 
-           }
+    ```al
+    pageextension 50101 VendorList extends "Vendor List"
+    {
+        layout
+        {
+            addlast(Control1)
+            {
+                field("Vendor Rating"; Rec."Vendor Rating")
+                {
+                    ToolTip = 'The rating of the vendor.';
+                    ApplicationArea = All;
+                }
+            }
+        }
+    }
     ```
 
 ### Add a PermissionSet
 
-To add a Permissionset to the Vendor Rating app, follow these steps:
+To add a permission set to the Vendor Rating app, follow these steps:
 
 1.  Create a new .al file in the src folder.
 
-    1.  To create a new permissionset in your extension, first create a new file. You can create a new file by selecting the New File button in the side bar of Visual Studio Code.
+    1.  To create a new permission set in your extension, first create a new file. You can create a new file by selecting the New File button in the side bar of Visual Studio Code.
 
     2.  Make sure that the filename ends with .al. In this example, you might want to use the name **VendorRating.permissionset.al**.
 
-2.  Add the code to the table. Copy the following code and paste it in the VendorRating.permissionset.al file:
+2.  Add the code to the permission set. Copy the following code and paste it in the VendorRating.permissionset.al file:
 
-    ```
-        al-languageCopy  
-        permissionset 50100 VendorRating
-           {
-               Assignable = true;
-               Permissions = tabledata VendorRating=RIMD,
-                   table VendorRating=X,
-                   page "VendorRating Card"=X,
-                   page "VendorRating List"=X;
-           }
+    ```al
+    permissionset 50100 VendorRating
+    {
+        Assignable = true;
+        Permissions = tabledata VendorRating = RIMD,
+            table VendorRating = X,
+            page "VendorRating Card" = X,
+            page "VendorRating List" = X;
+    }
     ```
 
-### Deploy your Vendor Rating app.
+### Deploy your Vendor Rating app
 
 To deploy your Vendor Rating app, follow these steps:
 
-1.  In VScode, use the CTRL+F5 shortcut, or the command Palette to publish your app.
+1.  In Visual Studio Code, use the Ctrl+F5 shortcut, or the Command Palette, to publish your app.
 
 2.  Business Central now opens.
 
 3.  Navigate to the Vendor Card.
 
-4.  There should be Vendor Rating field in the General tab.
+4.  There should be a Vendor Rating field in the General tab.
 
 5.  Select the Vendor Rating field dropdown.
 
